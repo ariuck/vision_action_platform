@@ -1,6 +1,20 @@
 # 무인 상점 이상행동 분석 서비스
 
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![YOLO](https://img.shields.io/badge/YOLO11n--pose_+_ByteTrack-111F68?style=flat-square&logo=yolo&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/ExtraTrees-F7931E?style=flat-square&logo=scikitlearn&logoColor=white)
+![Django](https://img.shields.io/badge/Django_·_DRF-092E20?style=flat-square&logo=django&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
+![Celery](https://img.shields.io/badge/Celery-37814A?style=flat-square&logo=celery&logoColor=white)
+![Redis](https://img.shields.io/badge/Redis-DC382D?style=flat-square&logo=redis&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker_Compose-2496ED?style=flat-square&logo=docker&logoColor=white)
+
+> [포트폴리오 홈](https://github.com/ariuck) · 학습 데이터 · Feature 설계 · 모델 실험: [subject10_pose_action](https://github.com/ariuck/subject10_pose_action) · 같은 동작의 3D 모션캡처: [vicon_fastapi](https://github.com/ariuck/vicon_fastapi)
+
 팀이 직접 촬영·라벨링한 **17개 이상행동** 영상으로 동작 인식 모델을 만들고, 영상을 올리거나 IP Webcam으로 찍으면 사람마다 어떤 동작을 했는지 알려 주는 웹 서비스입니다.
+
+**목차** — [소개](#1-프로젝트-소개) · [실행](#2-실행-방법) · [아키텍처](#3-전체-아키텍처) · [ERD](#4-db-설계-erd) · [처리 흐름](#5-ai-분석-버튼-구현-흐름) · [모델 · 입력](#6-사용한-모델과-입력-형식) · [결과 · 검증](#7-실행-결과와-검증) · [성능 개선](#모델-성능을-올린-과정) · [문제 해결](#문제-해결-기록) · [한계](#한계)
 
 ![전체 흐름](docs/images/pipeline.png)
 
@@ -18,7 +32,7 @@
 
 무인 상점에서 키오스크를 내려치거나, 기계를 흔들거나, 사람이 쓰러지는 장면을 영상으로 찾아내는 서비스입니다. 사용자는 **영상 파일을 올리거나**, 휴대폰을 **IP Webcam**으로 연결해 미리보기 화면을 보면서 8초를 녹화해 분석을 맡깁니다. 결과로 영상 속 **사람마다** 가장 가까운 동작과 신뢰도, 같은 계열 동작을 묶은 확률, 후보 3개를 확인하고, 관리자는 전체 분석 기록과 정확도를 대시보드로 봅니다.
 
-모델은 팀원 5명이 17개 동작을 정면·측면·후면에서 찍은 영상 255개로 학습했습니다 (교재의 6개 일상 동작 대신 팀이 정한 무인 상점 이상행동을 사용).
+모델은 팀원 5명이 17개 동작을 정면·측면·후면에서 찍은 영상 255개로 학습했습니다. 일반적인 일상 동작(손 흔들기·앉기 등) 대신, 무인 상점에서 실제로 문제가 되는 이상행동을 팀이 직접 정의했습니다.
 
 ## 2. 실행 방법
 
@@ -255,7 +269,7 @@ sequenceDiagram
 
 | 단계 | 처음 보는 사람 기준 정확도 |
 |---|---:|
-| 교재 38-D Feature, 정면·측면 | 0.557 |
+| 기본 38-D Feature (정규화 좌표 + 관절 각도), 정면·측면 | 0.557 |
 | 팀 Feature 7개 추가 (45-D) | 0.635 |
 | 후면 영상 추가 | 0.761 |
 | 동작 구간만 잘라 학습 | 0.784 |
@@ -304,4 +318,10 @@ vision_action_platform/
 └── docs/                   # 개발 기록 · 모델 개선 기록 · 그림
 ```
 
-학습 데이터 준비(촬영 영상 → Keypoint → QA → 동작 구간)와 1~8일차 실습은 [`ariuck/subject10_pose_action`](https://github.com/ariuck/subject10_pose_action)에 있습니다.
+## 관련 저장소
+
+| 저장소 | 내용 |
+|---|---|
+| [subject10_pose_action](https://github.com/ariuck/subject10_pose_action) | 학습 데이터 준비(촬영 영상 → Keypoint → QA → 동작 구간), Feature 설계, 모델 · 실시간 · 다중 인물 실험 |
+| [vicon_fastapi](https://github.com/ariuck/vicon_fastapi) | VICON 모션캡처 GLB 재생 · 3D 관절 JSON 추출 |
+| [포트폴리오 홈](https://github.com/ariuck) | 전체 프로젝트 목록 |
